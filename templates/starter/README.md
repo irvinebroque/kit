@@ -179,7 +179,7 @@ Yes. The starter includes the full HugoBlox block library — hero, features, st
 
 <details>
 <summary><b>Can I host for free?</b></summary>
-Yes. GitHub Pages, Netlify, Vercel, and Cloudflare Pages all have free tiers for static sites. This template ships with GitHub Pages deployment pre-configured.
+Yes. GitHub Pages, Netlify, Vercel, <a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare Workers</a>, and Cloudflare Pages all have free tiers for static sites. This template ships with GitHub Pages deployment pre-configured.
 </details>
 
 <details>

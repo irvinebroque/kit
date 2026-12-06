@@ -188,7 +188,7 @@ Yes. The project grid, blog, and timeline work for any profession. But the dark-
 
 <details>
 <summary><b>Can I host for free?</b></summary>
-Yes. GitHub Pages, Netlify, Vercel, and Cloudflare Pages all have free tiers for static sites.
+Yes. GitHub Pages, Netlify, Vercel, <a href="https://developers.cloudflare.com/workers/static-assets/">Cloudflare Workers</a>, and Cloudflare Pages all have free tiers for static sites.
 </details>
 
 <details>

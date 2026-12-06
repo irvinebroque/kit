@@ -128,6 +128,7 @@ Hugo builds **thousands of pages in seconds**:
 
 - **Netlify** - Git-based deploys
 - **Vercel** - Edge functions
+- **Cloudflare Workers** - Global network with static assets
 - **Cloudflare Pages** - Global CDN
 - **GitHub Pages** - Free hosting
 - **AWS S3** - Scalable storage

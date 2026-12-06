@@ -183,6 +183,30 @@ Drag-and-drop blocks, live preview, and YAML validation without leaving your edi
   <img src="./.github/media/studio/slide-1.webp" alt="Ownable CMS — visual editing inside VS Code" width="600">
 </p>
 
+### Step 3: Deploy
+
+Push to GitHub and connect your repository to GitHub Pages, Netlify, Vercel, [Cloudflare Workers](https://developers.cloudflare.com/workers/ci-cd/builds/), or Cloudflare Pages — or deploy your built `public/` directory directly from the terminal.
+
+<details>
+<summary><b>Deploy to Cloudflare Workers with the <code>cf</code> CLI</b></summary>
+
+Build your HugoBlox site and deploy it to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) with the [`cf` CLI](https://developers.cloudflare.com/cf/):
+
+```bash
+# Build your site into ./public (or run `pnpm run build`)
+hugo --minify
+
+# Install the cf CLI (requires Node.js 22.18+)
+npm install --global cf
+
+# Deploy ./public directly as static assets
+cf deploy ./public
+```
+
+To customize settings — such as serving Hugo's `404.html` — run `cf init .` after building to auto-detect `./public` and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) (set `"type": "module"` in `package.json`, optionally add `assets: { notFoundHandling: "404-page" }`, then preview locally with `cf dev` and deploy with `cf deploy`).
+
+</details>
+
 > [!NOTE]
 > **Need docs?** See [**docs.ownable.dev**](https://docs.ownable.dev/?utm_source=github&utm_medium=readme&utm_content=docs) for guides, configuration reference, and best practices.
 
@@ -193,7 +217,7 @@ Drag-and-drop blocks, live preview, and YAML validation without leaving your edi
 - ✅ **MIT licensed.** The framework is and will always be open source.
 - ✅ **Plain Markdown files.** Your content is never locked in a database or proprietary format. Take it anywhere.
 - ✅ **Static output.** No server to maintain, no database to patch, no vendor to depend on.
-- ✅ **Free hosting.** Deploy to Netlify, Vercel, GitHub Pages, Cloudflare Pages — all free tier.
+- ✅ **Free hosting.** Deploy to Netlify, Vercel, GitHub Pages, [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/), or Cloudflare Pages — all free tier.
 - ✅ **AI is free to start.** Hugo Chat includes free messages every day. No credit card needed.
 - ✅ **Future-proof.** Markdown has been readable since 2004. Your content will outlast any platform.
 
