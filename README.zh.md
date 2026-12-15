@@ -183,6 +183,31 @@ hugoblox create site
   <img src="./.github/media/studio/slide-1.webp" alt="Ownable CMS —— VS Code 内的可视化编辑" width="600">
 </p>
 
+### 第三步：部署
+
+推送到 GitHub，将仓库连接到 GitHub Pages、Netlify、Vercel、[Cloudflare Workers](https://developers.cloudflare.com/workers/ci-cd/builds/) 或 Cloudflare Pages，也可以直接从终端部署构建生成的 `public/` 目录。
+
+<details>
+<summary><b>使用 <code>cf</code> CLI 部署到 Cloudflare Workers</b></summary>
+
+构建 HugoBlox 站点，并使用 [`cf` CLI](https://developers.cloudflare.com/cf/) 部署到 [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)：
+
+```bash
+# 将站点和搜索索引构建到 ./public
+pnpm run build
+
+# 使用最新的 Node.js LTS 版本安装 cf CLI 并登录
+npm install --global cf@latest
+cf auth login
+
+# 直接将 ./public 作为静态资源部署
+cf deploy ./public
+```
+
+如需自定义配置（例如使用 Hugo 的 `404.html`），可在构建后运行 `cf init .` 自动检测 `./public` 并生成 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)（在 `package.json` 中设置 `"type": "module"`，按需在 `worker` 下添加 `assets: { notFoundHandling: "404-page" }`，随后使用 `pnpm run dev` 本地预览并用 `cf deploy ./public` 部署）。
+
+</details>
+
 > [!NOTE]
 > **需要文档？** 查看 [**docs.ownable.dev**](https://docs.ownable.dev/?utm_source=github&utm_medium=readme&utm_content=docs)，获取指南、配置参考和最佳实践。
 
@@ -193,7 +218,7 @@ hugoblox create site
 - ✅ **MIT 协议。** 框架现在是开源的，未来也永远是。
 - ✅ **纯 Markdown 文件。** 你的内容不会被锁在数据库或私有格式里，随时可以带走。
 - ✅ **纯静态输出。** 不用维护服务器，不用给数据库打补丁，不依赖任何厂商。
-- ✅ **免费托管。** 部署到 Netlify、Vercel、GitHub Pages、Cloudflare Pages —— 全部有免费额度。
+- ✅ **免费托管。** 部署到 Netlify、Vercel、GitHub Pages、[Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) 或 Cloudflare Pages —— 全部有免费额度。
 - ✅ **AI 免费起步。** Hugo Chat 每天赠送免费消息，无需绑定信用卡。
 - ✅ **面向未来。** Markdown 从 2004 年开始就能被任何编辑器打开。你的内容会比任何平台活得更久。
 
