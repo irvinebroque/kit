@@ -193,17 +193,18 @@ hugoblox create site
 构建 HugoBlox 站点，并使用 [`cf` CLI](https://developers.cloudflare.com/cf/) 部署到 [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/)：
 
 ```bash
-# 构建站点到 ./public（或运行 `pnpm run build`）
-hugo --minify
+# 将站点和搜索索引构建到 ./public
+pnpm run build
 
-# 安装 cf CLI（需要 Node.js 22.18+）
-npm install --global cf
+# 使用最新的 Node.js LTS 版本安装 cf CLI 并登录
+npm install --global cf@latest
+cf auth login
 
 # 直接将 ./public 作为静态资源部署
 cf deploy ./public
 ```
 
-如需自定义配置（例如使用 Hugo 的 `404.html`），可在构建后运行 `cf init .` 自动检测 `./public` 并生成 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)（在 `package.json` 中设置 `"type": "module"`，按需添加 `assets: { notFoundHandling: "404-page" }`，随后使用 `cf dev` 本地预览并用 `cf deploy` 部署）。
+如需自定义配置（例如使用 Hugo 的 `404.html`），可在构建后运行 `cf init .` 自动检测 `./public` 并生成 [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/)（在 `package.json` 中设置 `"type": "module"`，按需在 `worker` 下添加 `assets: { notFoundHandling: "404-page" }`，随后使用 `pnpm run dev` 本地预览并用 `cf deploy ./public` 部署）。
 
 </details>
 

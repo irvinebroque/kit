@@ -193,17 +193,18 @@ Push to GitHub and connect your repository to GitHub Pages, Netlify, Vercel, [Cl
 Build your HugoBlox site and deploy it to [Cloudflare Workers](https://developers.cloudflare.com/workers/static-assets/) with the [`cf` CLI](https://developers.cloudflare.com/cf/):
 
 ```bash
-# Build your site into ./public (or run `pnpm run build`)
-hugo --minify
+# Build your site into ./public, including the search index
+pnpm run build
 
-# Install the cf CLI (requires Node.js 22.18+)
-npm install --global cf
+# Install the cf CLI with a current Node.js LTS release and sign in
+npm install --global cf@latest
+cf auth login
 
 # Deploy ./public directly as static assets
 cf deploy ./public
 ```
 
-To customize settings — such as serving Hugo's `404.html` — run `cf init .` after building to auto-detect `./public` and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) (set `"type": "module"` in `package.json`, optionally add `assets: { notFoundHandling: "404-page" }`, then preview locally with `cf dev` and deploy with `cf deploy`).
+To customize settings — such as serving Hugo's `404.html` — run `cf init .` after building to auto-detect `./public` and generate [`cloudflare.config.ts`](https://developers.cloudflare.com/cf/projects/cloudflare-config/) (set `"type": "module"` in `package.json`, optionally add `assets: { notFoundHandling: "404-page" }` under `worker`, then preview locally with `pnpm run dev` and deploy with `cf deploy ./public`).
 
 </details>
 
